@@ -1,0 +1,15 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "Interact with ARROWS + SPACE, or press ENTER for next demo.",
+      "now": "Interact with D-PAD + A, or press X for next demo.",
+      "in": [
+        "PlayState",
+        "PlayState2",
+        "PlayState3"
+      ],
+      "why": "the arrow keys are the D-Pad, space is A, Enter is X"
+    }
+  ]
+}

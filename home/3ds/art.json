@@ -1,0 +1,18 @@
+{"frame": "#24425c",
+ "icon": [
+  {"fill": "#b0c0dc"},
+  {"rects": [[0, 38, 48, 10, "#24425c"], [0, 38, 48, 2, "#4c6a86"], [34, 0, 14, 12, "#24425c"]]},
+  {"pic": "original/src/data/player.png", "crop": [0, 0, 14, 14], "at": [18, 24], "scale": 2},
+  {"pic": "original/src/data/crate.png", "at": [40, 33]},
+  {"pic": "original/src/data/crate.png", "at": [40, 23]}
+ ],
+ "banner": [
+  {"fill": "#b0c0dc"},
+  {"rects": [[0, 108, 256, 20, "#24425c"], [0, 108, 256, 3, "#4c6a86"], [0, 0, 34, 30, "#24425c"], [222, 0, 34, 22, "#24425c"]]},
+  {"pic": "original/src/data/player.png", "crop": [0, 0, 14, 14], "at": [60, 87], "scale": 3},
+  {"pic": "original/src/data/crate.png", "at": [190, 98], "scale": 2},
+  {"pic": "original/src/data/crate.png", "at": [212, 98], "scale": 2},
+  {"pic": "original/src/data/crate.png", "at": [201, 78], "scale": 2},
+  {"pic": "original/src/data/elevator.png", "at": [128, 92], "scale": 1},
+  {"text": "FlxCollisions", "at": [128, 48], "scale": 3, "color": "#ffffff", "outline": "#24425c"}
+ ]}

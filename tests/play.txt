@@ -1,0 +1,15 @@
+# FlxCollisions smoke test: walk and jump in demo 1, then demo 2, then demo 3
+20 btn RIGHT down
+60 btn A down
+62 btn A up
+150 btn RIGHT up
+200 btn X down
+202 btn X up
+220 btn RIGHT down
+300 btn RIGHT up
+300 btn DOWN down
+380 btn DOWN up
+400 btn X down
+402 btn X up
+420 btn LEFT down
+480 btn LEFT up
