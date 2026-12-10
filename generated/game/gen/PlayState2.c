@@ -44,7 +44,7 @@ void PlayState2_create(PlayState2 *self)
 	/* Background */
 	FlxG_set_bgColor(0xffacbcd7u);
 	/* A bunch of blocks */
-	AS3_STORE_WB(FlxGroup *, self->blocks, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->blocks, FlxGroup_new(0));
 	for (i = 0; (int64_t)i < (int64_t)300; i++) {
 		block = FlxSprite_makeGraphic((FlxSprite *)(_t1 = (FlxU_floor((FlxG_random() * 40)) * 16), FlxSprite_new(_t1, (FlxU_floor((FlxG_random() * 30)) * 16), NULL)), 16, 16, 0xff233e58u, false, NULL);
 		AS3_NN(FlxSprite *, block)->immovable = true;
@@ -54,7 +54,7 @@ void PlayState2_create(PlayState2 *self)
 	}
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->blocks);
 	/* Shoot nuts and bolts all over */
-	AS3_STORE_WB(FlxEmitter *, self->dispenser, FlxEmitter_new(0, 0, 0));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->dispenser, FlxEmitter_new(0, 0, 0));
 	AS3_NN(FlxEmitter *, self->dispenser)->gravity = 0;
 	FlxEmitter_setSize((FlxEmitter *)self->dispenser, 640, 480);
 	FlxEmitter_setXSpeed((FlxEmitter *)self->dispenser, (-100), 100);
@@ -64,7 +64,7 @@ void PlayState2_create(PlayState2 *self)
 	FlxEmitter_start((FlxEmitter *)self->dispenser, false, 10, 0.05, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->dispenser);
 	/* Camera tracker */
-	AS3_STORE_WB(FlxSprite *, self->_focus, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(((Number)FlxG_width / 2), ((Number)FlxG_height / 2), NULL)), PlayState2_ImgGibs, true, false, 0, 0, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_focus, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(((Number)FlxG_width / 2), ((Number)FlxG_height / 2), NULL)), PlayState2_ImgGibs, true, false, 0, 0, false));
 	FlxSprite_set_frame(self->_focus, 3);
 	FlxObject_set_solid((FlxObject *)self->_focus, false);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_focus);

@@ -81,7 +81,7 @@ void PlayState_create(PlayState *self)
 	FlxObject_followPath((FlxObject *)sprite, path, 40, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_PATH_YOYO)), false);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)sprite);
 	/* Then add the player, its own class with its own logic */
-	AS3_STORE_WB(Player *, self->_player, Player_new(32, 176));
+	AS3_STORE_FIELD(Player *, self, self->_player, Player_new(32, 176));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_player);
 	/* Then create the crates that are sprinkled around the level */
 	crates = (_t3 = any_obj(FlxPoint_new(64, 208)), _t4 = any_obj(FlxPoint_new(108, 176)), _t5 = any_obj(FlxPoint_new(140, 176)), _t6 = any_obj(FlxPoint_new(192, 208)), LIST(_t3, _t4, _t5, _t6, any_obj(FlxPoint_new(272, 48))));
@@ -103,7 +103,7 @@ void PlayState_create(PlayState *self)
 	FlxEmitter_start((FlxEmitter *)dispenser, false, 10, 0.035, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)dispenser);
 	/* Basic level structure */
-	AS3_STORE_WB(FlxTilemap *, self->_level, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->_level, FlxTilemap_new());
 	_t7 = ((FlxTilemap_inited ? (void)0 : FlxTilemap_static_init()), FlxTilemap_imageToCSV(PlayState_ImgMap, false, 2)), FlxTilemap_loadMap((FlxTilemap *)self->_level, _t7, PlayState_ImgTiles, 0, 0, FlxTilemap_ALT, 0, 1, 1);
 	FlxTilemap_follow((FlxTilemap *)self->_level, NULL, 0, true);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_level);
@@ -128,8 +128,8 @@ void PlayState_destroy(PlayState *self)
 {
 	AS3_SELF(self);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
-	AS3_STORE_WB(FlxTilemap *, self->_level, NULL);
-	AS3_STORE_WB(Player *, self->_player, NULL);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->_level, NULL);
+	AS3_STORE_FIELD(Player *, self, self->_player, NULL);
 }
 
 void PlayState_update(PlayState *self)

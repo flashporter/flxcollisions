@@ -44,7 +44,7 @@ void PlayState3_create(PlayState3 *self)
 	/* Background */
 	FlxG_set_bgColor(0xffacbcd7u);
 	/* The thing you can move around */
-	AS3_STORE_WB(FlxSprite *, self->_platform, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(((Number)(((int64_t)FlxG_width - 64)) / 2), 200, NULL)), 64, 16, 0xff233e58u, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_platform, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(((Number)(((int64_t)FlxG_width - 64)) / 2), 200, NULL)), 64, 16, 0xff233e58u, false, NULL));
 	AS3_NN(FlxSprite *, self->_platform)->immovable = true;
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_platform);
 	/* Pour nuts and bolts out of the air */
