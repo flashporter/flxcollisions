@@ -1,0 +1,3 @@
+PlayState.create#5	Interact with D-PAD + A, or press X for next demo.
+PlayState2.create#1	Interact with D-PAD + A, or press X for next demo.
+PlayState3.create#1	Interact with D-PAD + A, or press X for next demo.

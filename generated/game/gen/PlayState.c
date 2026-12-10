@@ -55,6 +55,8 @@ void PlayState_create(PlayState *self)
 	Any _t6;
 	const char *_t7;
 	uint32_t _t8;
+	Number _t9;
+	uint32_t _t10;
 	AS3_SELF(self);
 	/* Background */
 	FlxG_set_bgColor(0xffacbcd7u);
@@ -114,7 +116,7 @@ void PlayState_create(PlayState *self)
 	FlxText_set_shadow(tx, AS3_UINT(0x233e58));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)tx);
 	/* Instructions */
-	tx = FlxText_new(2, (Number)(((int64_t)FlxG_height - 12)), FlxG_width, "Interact with D-PAD + A, or press X for next demo.", true);
+	tx = (_t9 = (Number)(((int64_t)FlxG_height - 12)), _t10 = FlxG_width, FlxText_new(2, _t9, _t10, NativeText_lang("PlayState.create#5", "Interact with ARROWS + SPACE, or press ENTER for next demo."), true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
 	V_FlxSprite_set_color(tx, AS3_UINT(0x778ea1));
 	FlxText_set_shadow(tx, AS3_UINT(0x233e58));

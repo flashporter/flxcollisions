@@ -38,6 +38,8 @@ void PlayState3_create(PlayState3 *self)
 {
 	FlxEmitter *dispenser = NULL;
 	FlxText *tx = NULL;
+	Number _t1;
+	uint32_t _t2;
 	AS3_SELF(self);
 	/* Limit collision boundaries to just this screen (since we don't scroll in this one) */
 	FlxRect_make((FlxRect *)FlxG_worldBounds, 0, 0, (Number)(FlxG_width), (Number)(FlxG_height));
@@ -59,7 +61,7 @@ void PlayState3_create(PlayState3 *self)
 	FlxEmitter_start((FlxEmitter *)dispenser, false, 5, 0.025, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)dispenser);
 	/* Instructions and stuff */
-	tx = FlxText_new(2, (Number)(((int64_t)FlxG_height - 12)), FlxG_width, "Interact with D-PAD + A, or press X for next demo.", true);
+	tx = (_t1 = (Number)(((int64_t)FlxG_height - 12)), _t2 = FlxG_width, FlxText_new(2, _t1, _t2, NativeText_lang("PlayState3.create#1", "Interact with ARROWS + SPACE, or press ENTER for next demo."), true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
 	V_FlxSprite_set_color(tx, AS3_UINT(0x49637a));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)tx);
