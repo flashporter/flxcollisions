@@ -1,0 +1,11 @@
+{
+ "why": [
+  "the console's wording of the game's own texts (tools/as2c/lang.py; was port/texts.json): the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "PlayState.create#5, PlayState2.create#1, PlayState3.create#1: the arrow keys are the D-Pad, space is A, Enter is X"
+ ],
+ "code": {
+  "PlayState.create#5": "Interact with D-PAD + A, or press X for next demo.",
+  "PlayState2.create#1": "Interact with D-PAD + A, or press X for next demo.",
+  "PlayState3.create#1": "Interact with D-PAD + A, or press X for next demo."
+ }
+}
