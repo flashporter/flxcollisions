@@ -15,14 +15,25 @@ static const GameVT PlayState2_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxState_create = (void *)PlayState2_create,
 };
+static const As3GcRef PlayState2_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState2, cameras), 0},
+	{(uint16_t)offsetof(PlayState2, members), 0},
+	{(uint16_t)offsetof(PlayState2, _sortIndex), 0},
+	{(uint16_t)offsetof(PlayState2, _fps), 0},
+	{(uint16_t)offsetof(PlayState2, _focus), 0},
+	{(uint16_t)offsetof(PlayState2, blocks), 0},
+	{(uint16_t)offsetof(PlayState2, dispenser), 0},
+};
 const As3Class PlayState2_class = {
 	"PlayState2", &FlxState_class, (void *(*)(void))PlayState2_new,
 	.gvt = &PlayState2_gvt,
+	.gcRefs = PlayState2_gcRefs,
+	.gcRefCount = 7,
 };
 
 PlayState2 *PlayState2_new(void)
 {
-	PlayState2 *self = as3_alloc_obj(sizeof *self);
+	PlayState2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState2_class;
 	self->length = NAN;
 	PlayState2_ctor(self);

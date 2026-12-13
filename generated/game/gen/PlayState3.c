@@ -15,14 +15,23 @@ static const GameVT PlayState3_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxState_create = (void *)PlayState3_create,
 };
+static const As3GcRef PlayState3_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState3, cameras), 0},
+	{(uint16_t)offsetof(PlayState3, members), 0},
+	{(uint16_t)offsetof(PlayState3, _sortIndex), 0},
+	{(uint16_t)offsetof(PlayState3, _fps), 0},
+	{(uint16_t)offsetof(PlayState3, _platform), 0},
+};
 const As3Class PlayState3_class = {
 	"PlayState3", &FlxState_class, (void *(*)(void))PlayState3_new,
 	.gvt = &PlayState3_gvt,
+	.gcRefs = PlayState3_gcRefs,
+	.gcRefCount = 5,
 };
 
 PlayState3 *PlayState3_new(void)
 {
-	PlayState3 *self = as3_alloc_obj(sizeof *self);
+	PlayState3 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState3_class;
 	self->length = NAN;
 	PlayState3_ctor(self);
