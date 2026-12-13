@@ -21,6 +21,7 @@ static const GameVT FlxCollisions_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef FlxCollisions_gcRefs[] = {
 	{(uint16_t)offsetof(FlxCollisions, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxCollisions, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxCollisions, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxCollisions, _cacheM), 0},
 	{(uint16_t)offsetof(FlxCollisions, _ct), 0},
 	{(uint16_t)offsetof(FlxCollisions, focusRect), 1},
 	{(uint16_t)offsetof(FlxCollisions, contextMenu), 1},
@@ -67,7 +67,7 @@ const As3Class FlxCollisions_class = {
 	"FlxCollisions", &FlxGame_class, (void *(*)(void))FlxCollisions_new,
 	.gvt = &FlxCollisions_gvt,
 	.gcRefs = FlxCollisions_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 32,
 };
 
 FlxCollisions *FlxCollisions_new(void)
