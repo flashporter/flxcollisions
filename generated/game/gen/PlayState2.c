@@ -53,6 +53,7 @@ void PlayState2_create(PlayState2 *self)
 	Number _t1;
 	Number _t2;
 	uint32_t _t3;
+	FlxPoint *_t4;
 	AS3_SELF(self);
 	/* Background */
 	FlxG_set_bgColor(0xffacbcd7u);
@@ -85,7 +86,7 @@ void PlayState2_create(PlayState2 *self)
 	FlxCamera_setBounds((FlxCamera *)FlxG_camera, 0, 0, 640, 480, true);
 	/* Instructions and stuff */
 	tx = (_t2 = (Number)(((int64_t)FlxG_height - 12)), _t3 = FlxG_width, FlxText_new(2, _t2, _t3, NativeText_lang("PlayState2.create#1", "Interact with ARROWS + SPACE, or press ENTER for next demo."), true));
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
+	_t4 = AS3_NN(FlxText *, tx)->scrollFactor, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
 	V_FlxSprite_set_color(tx, AS3_UINT(0x49637a));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)tx);
 }

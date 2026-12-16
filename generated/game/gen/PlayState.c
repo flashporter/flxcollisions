@@ -64,8 +64,10 @@ void PlayState_create(PlayState *self)
 	Any _t6;
 	const char *_t7;
 	uint32_t _t8;
-	Number _t9;
-	uint32_t _t10;
+	FlxPoint *_t9;
+	Number _t10;
+	uint32_t _t11;
+	FlxPoint *_t12;
 	AS3_SELF(self);
 	/* Background */
 	FlxG_set_bgColor(0xffacbcd7u);
@@ -120,13 +122,13 @@ void PlayState_create(PlayState *self)
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_level);
 	/* Library label in upper left */
 	tx = (_t8 = AS3_UINT(((Number)FlxG_width / 4)), FlxText_new(2, 0, _t8, FlxG_getLibraryName(), true));
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
+	_t9 = AS3_NN(FlxText *, tx)->scrollFactor, AS3_NN(FlxPoint *, _t9)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
 	V_FlxSprite_set_color(tx, AS3_UINT(0x778ea1));
 	FlxText_set_shadow(tx, AS3_UINT(0x233e58));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)tx);
 	/* Instructions */
-	tx = (_t9 = (Number)(((int64_t)FlxG_height - 12)), _t10 = FlxG_width, FlxText_new(2, _t9, _t10, NativeText_lang("PlayState.create#5", "Interact with ARROWS + SPACE, or press ENTER for next demo."), true));
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
+	tx = (_t10 = (Number)(((int64_t)FlxG_height - 12)), _t11 = FlxG_width, FlxText_new(2, _t10, _t11, NativeText_lang("PlayState.create#5", "Interact with ARROWS + SPACE, or press ENTER for next demo."), true));
+	_t12 = AS3_NN(FlxText *, tx)->scrollFactor, AS3_NN(FlxPoint *, _t12)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, tx)->scrollFactor)->y = 0);
 	V_FlxSprite_set_color(tx, AS3_UINT(0x778ea1));
 	FlxText_set_shadow(tx, AS3_UINT(0x233e58));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)tx);
