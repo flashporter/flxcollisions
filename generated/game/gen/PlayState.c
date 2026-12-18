@@ -98,8 +98,8 @@ void PlayState_create(PlayState *self)
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_player);
 	/* Then create the crates that are sprinkled around the level */
 	crates = (_t3 = any_obj(FlxPoint_new(64, 208)), _t4 = any_obj(FlxPoint_new(108, 176)), _t5 = any_obj(FlxPoint_new(140, 176)), _t6 = any_obj(FlxPoint_new(192, 208)), LIST(_t3, _t4, _t5, _t6, any_obj(FlxPoint_new(272, 48))));
-	for (i = 0; i < AS3_NN(As3List *, crates)->length; i++) {
-		sprite = FlxSprite_new(AS3_NN(FlxPoint *, (AS3_AS(any_to_inst(List_get(crates, (int32_t)(i))), FlxPoint)))->x, AS3_NN(FlxPoint *, (AS3_AS(any_to_inst(List_get(crates, (int32_t)(i))), FlxPoint)))->y, PlayState_ImgCrate);
+	for (i = 0; i < List_length(AS3_NN(As3List *, crates)); i++) {
+		sprite = FlxSprite_new(AS3_NN(FlxPoint *, (AS3_AS(any_to_inst(List_getU(crates, i)), FlxPoint)))->x, AS3_NN(FlxPoint *, (AS3_AS(any_to_inst(List_getU(crates, i)), FlxPoint)))->y, PlayState_ImgCrate);
 		AS3_NN(FlxSprite *, sprite)->height = (AS3_NN(FlxSprite *, sprite)->height - 1);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sprite)->acceleration)->y = 400;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sprite)->drag)->x = 200;

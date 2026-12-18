@@ -44,6 +44,7 @@ static const As3GcRef FlxCollisions_gcRefs[] = {
 	{(uint16_t)offsetof(FlxCollisions, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxCollisions, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxCollisions, _clipBd), 0},
+	{(uint16_t)offsetof(FlxCollisions, _filterBd), 0},
 	{(uint16_t)offsetof(FlxCollisions, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxCollisions, _ct), 0},
 	{(uint16_t)offsetof(FlxCollisions, focusRect), 1},
@@ -68,7 +69,7 @@ const As3Class FlxCollisions_class = {
 	"FlxCollisions", &FlxGame_class, (void *(*)(void))FlxCollisions_new,
 	.gvt = &FlxCollisions_gvt,
 	.gcRefs = FlxCollisions_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 34,
 };
 
 FlxCollisions *FlxCollisions_new(void)
